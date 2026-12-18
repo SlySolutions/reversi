@@ -3,7 +3,7 @@
   "brand": ["Sly", "Reversi"],
   "slug": "reversi",
   "site": "https://slysolutions.nl",
-  "repo": "",
+  "repo": "https://github.com/SlySolutions/reversi",
   "storage": "slyreversi_v1",
   "cache": "slyreversi-v1",
   "offline": true,
