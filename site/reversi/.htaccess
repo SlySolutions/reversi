@@ -1,0 +1,15 @@
+# SlyReversi: right MIME type for the manifest, sensible cache times and a closed permissions policy (Apache; this folder only)
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|webmanifest)$|^sw\.js$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.png$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer"
+  # SlyReversi uses none of these. Browsers keep permissions per website, not per app, so without this line the
+  # installed app shows a permission that another app on this address once got.
+  Header set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=(), bluetooth=(), serial=(), hid=(), midi=(), display-capture=()"
+</IfModule>
