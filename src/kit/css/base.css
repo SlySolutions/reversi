@@ -1,0 +1,141 @@
+/* ---- Sly kit, base: design tokens of slysolutions.nl (light / dark / nerd), page, header, cards, buttons, fields, footer ----
+   The dark colours are written once, under :root[data-theme="dark"]. The build copies that rule for "follow the device"
+   (prefers-color-scheme: dark without a chosen theme), so a game can add its own dark colours the same way. */
+:root{
+  --bg:#F4F5F7; --bg-2:#FFFFFF; --bg-3:#E9EBEF;
+  --text:#22282F; --text-2:#5A6470; --line:#D7DBE1;
+  --accent:#F68712; --accent-ink:#B85E00; --accent-soft:#FDEBD8;
+  --logo-ink:#2D2929; --logo-lg:#BDBCBC;
+  --focus:#1F6FEB; --ok:#2E8B57; --warn:#B36B00; --bad:#C62F3F; --bad-soft:#FBE3E6;
+  --arr1:#F68712; --alt2:#1F6FEB; --alt3:#8B3FD9;
+  --radius:14px;
+  --font-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font-head:var(--font-body);
+  --shadow:0 1px 2px rgba(20,25,30,.06),0 10px 30px -18px rgba(20,25,30,.25);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#14171B; --bg-2:#1C2026; --bg-3:#242930;
+  --text:#E7E9EC; --text-2:#A6AEB8; --line:#30363E;
+  --accent-ink:#FFB066; --accent-soft:#3A2A18;
+  --logo-ink:#E7E9EC; --logo-lg:#3A4048;
+  --ok:#5BD08A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#3A1C21;
+  --alt2:#5B8DF5; --alt3:#B184F0;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -18px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+:root[data-theme="nerd"]{
+  --bg:#0A0E0C; --bg-2:#0F1512; --bg-3:#152019;
+  --text:#9FE8A8; --text-2:#5FAA6A; --line:#1F3A27;
+  --accent-ink:#FFB066; --accent-soft:#1E2A14;
+  --logo-ink:#9FE8A8; --logo-lg:#16281B;
+  --ok:#5BF07A; --warn:#FFB066; --bad:#FF6B7A; --bad-soft:#2A1416;
+  --arr1:#FFE45B; --alt2:#5FB4F2; --alt3:#FF7AD9;
+  --font-body:var(--font-mono); --font-head:var(--font-mono);
+  --radius:2px; --shadow:none;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+.app{max-width:1180px;margin:0 auto;padding-block:0 32px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* Header: name, language and theme */
+header.top{position:sticky;top:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.brand .name{font-family:var(--font-head);font-weight:800;font-size:1.2rem;letter-spacing:-.01em;white-space:nowrap}
+.brand .name b{color:var(--accent);font-weight:800}
+:root[data-theme="nerd"] .brand .name::after{content:"_";color:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg-2);max-width:100%}
+.seg button{appearance:none;border:0;background:transparent;color:var(--text-2);font-size:.8rem;font-weight:700;padding:6px 10px;cursor:pointer;line-height:1;min-height:34px;min-width:34px}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{color:var(--text)}.seg button[aria-pressed="true"]:hover{color:var(--bg)}
+/* On a phone the name and the two button groups stay on one line */
+@media (max-width:420px){header.top{gap:6px}.brand .name{font-size:1.02rem}.controls{gap:6px}header.top .seg button{padding:6px 8px;min-width:32px}}
+:root[data-theme="nerd"] .seg,:root[data-theme="nerd"] .btn,:root[data-theme="nerd"] .step,:root[data-theme="nerd"] input,:root[data-theme="nerd"] select{border-radius:2px}
+
+/* Cards, buttons, small texts */
+.eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+:root[data-theme="nerd"] .eyebrow{color:var(--accent)}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 16px;box-shadow:var(--shadow);min-width:0;margin-bottom:14px}
+:root[data-theme="nerd"] .card{border-color:var(--text-2)}
+.card h2{margin:0;font-size:1rem;font-weight:800;font-family:var(--font-head);letter-spacing:-.01em}
+.card .head{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-bottom:10px}
+.card .head h2{margin-right:auto}
+details.card>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"+";margin-left:auto;font-family:var(--font-mono);font-weight:700;color:var(--text-2)}
+details.card[open]>summary::after{content:"-"}
+details.card[open]>summary{margin-bottom:10px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--bg-2);color:var(--text);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;cursor:pointer;line-height:1.2;min-height:38px;touch-action:manipulation}
+.btn:hover:not(:disabled){background:var(--bg-3)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#2D1A00}
+.btn.primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.06)}
+:root[data-theme="nerd"] .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent)}
+.hint{font-size:.8rem;color:var(--text-2);margin:6px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Intro and the two-column layout: play area left, cards right; one column below 900 pixels */
+.intro{padding:16px 0 12px}
+.intro h1{margin:2px 0 4px;font-family:var(--font-head);font-size:clamp(1.3rem,4vw,1.8rem);line-height:1.15;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.intro p{margin:0;color:var(--text-2);max-width:68ch;font-size:.9rem}
+.layout{display:grid;gap:16px;align-items:start}
+@media (min-width:900px){.layout{grid-template-columns:minmax(0,1fr) 370px}.play{position:sticky;top:60px}}
+@media (max-width:899px){.intro p{display:none}.intro{padding:10px 0 8px}}
+/* A square board that fits the window: .stage is as wide as the space or as the height allows */
+.play{--bs:min(100%,calc(100vh - 300px));--bs:min(100%,calc(100dvh - 300px));min-width:0}
+.stage{width:var(--bs);min-width:min(100%,280px);margin:0 auto}
+
+/* Status line under the board */
+.status{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);font-weight:700;font-size:.9rem;display:flex;gap:8px;align-items:center;min-height:42px}
+:root[data-theme="nerd"] .status{border-radius:2px}
+.status.end{background:var(--accent-soft);border-color:var(--accent);flex-wrap:wrap}
+.status .sub{font-weight:600;color:var(--text-2);font-size:.8rem;margin-left:auto;text-align:right}
+.status .btn{flex:none;min-height:34px;padding:5px 12px}
+.think{display:inline-block;width:1.4em;text-align:left}
+.think::after{content:"...";animation:dots 1.2s steps(4) infinite;display:inline-block;overflow:hidden;vertical-align:bottom;width:0}
+@keyframes dots{to{width:1.4em}}
+
+/* Fields in a card: label left, control right */
+.fld{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;min-height:36px;flex-wrap:wrap}
+.fld>label,.fld>span.l{font-weight:600;font-size:.88rem;min-width:0}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg);flex:none;overflow:hidden}
+.step button{appearance:none;border:0;background:transparent;width:38px;height:36px;cursor:pointer;font-size:1.1rem;font-weight:700;line-height:1;color:var(--text)}
+.step button:hover:not(:disabled){background:var(--bg-3)}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{min-width:3.6em;text-align:center;font-family:var(--font-mono);font-weight:700;font-size:.85rem;padding:0 2px}
+input[type=text],select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 8px;min-height:38px;font-family:var(--font-mono);font-size:.82rem;max-width:100%}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:4px 0 0}
+.keys{font-size:.78rem;color:var(--text-2);margin:10px 0 0}
+kbd{font-family:var(--font-mono);font-size:.72rem;border:1px solid var(--line);border-radius:4px;padding:0 4px;background:var(--bg)}
+.rules{margin:0;padding-left:1.2em;font-size:.84rem;line-height:1.5}
+.rules li+li{margin-top:5px}
+
+/* Only in the nerd theme */
+.term{font-family:var(--font-mono);font-size:.7rem;color:var(--text-2);white-space:pre-wrap;word-break:break-all;margin:0;max-height:230px;overflow:auto;line-height:1.45}
+.term b{color:var(--text)}
+.nerdonly{display:none}
+:root[data-theme="nerd"] .nerdonly{display:block}
+
+footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--text-2)}
+footer .sly{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+footer .sly u,footer .src u{text-decoration-color:var(--accent);text-underline-offset:3px}
+footer .src{color:inherit;text-decoration:none}
+footer .sly svg{height:22px;width:26px}
+
+/* Message at the bottom, and the button that offers a new version */
+.upd{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:49;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:700;z-index:50;max-width:92vw;text-align:center}
+:root[data-theme="nerd"] .toast{border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

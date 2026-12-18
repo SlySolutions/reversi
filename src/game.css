@@ -1,0 +1,88 @@
+/* ---- SlyReversi: the board, the discs and what is drawn on them. Everything else comes from the kit ---- */
+:root{
+  --felt:#2B6A58; --felt-hi:#327A66; --grid:#1D4A3E; --frame:#1D4A3E;
+  --dd:#20252B; --dd-edge:#0E1114; --dl:#F7F7F4; --dl-edge:#C9CCD1;
+  --mv:rgba(255,255,255,.55); --mark:#F68712; --area:rgba(246,135,18,.22); --coord:rgba(255,255,255,.55);
+}
+:root[data-theme="dark"]{
+  --felt:#1E4A40; --felt-hi:#245548; --grid:#12302A; --frame:#12302A;
+  --dd:#0C0E11; --dd-edge:#4B5562; --dl:#E7E9EC; --dl-edge:#8C97A4; --mv:rgba(231,233,236,.45);
+}
+:root[data-theme="nerd"]{
+  --felt:#0A0E0C; --felt-hi:#122019; --grid:#1F3A27; --frame:#5FAA6A;
+  --dd:#0A0E0C; --dd-edge:#9FE8A8; --dl:#9FE8A8; --dl-edge:#9FE8A8; --mv:#5FAA6A; --mark:#FFB066; --area:rgba(255,176,102,.16); --coord:#5FAA6A;
+}
+
+.stage{max-width:560px}
+.boardrow{display:flex;gap:6px;align-items:stretch}
+.boardwrap{position:relative;flex:1;min-width:0}
+.board{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n,8),1fr);gap:2px;padding:2px;background:var(--grid);border:3px solid var(--frame);border-radius:var(--radius);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+:root[data-theme="nerd"] .board{border-width:1px}
+.cell{appearance:none;position:relative;min-width:0;min-height:0;padding:0;border:0;background:var(--felt);display:grid;place-items:center;cursor:default;border-radius:3px}
+:root[data-theme="nerd"] .cell{border-radius:0}
+.cell.can{cursor:pointer}
+.cell.can:hover{background:var(--felt-hi)}
+.cell:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;z-index:2}
+
+/* Discs: a circle, a small square in the nerd theme */
+.disc{width:80%;height:80%;border-radius:50%;box-sizing:border-box}
+.disc.d{background:var(--dd);border:2px solid var(--dd-edge);box-shadow:inset 0 -3px 0 rgba(255,255,255,.08)}
+.disc.l{background:var(--dl);border:2px solid var(--dl-edge);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+:root[data-theme="nerd"] .disc{border-radius:1px;width:70%;height:70%;box-shadow:none}
+:root[data-theme="nerd"] .disc.d{border-width:2px;background:repeating-linear-gradient(45deg,transparent 0 3px,rgba(159,232,168,.25) 3px 4px)}
+/* A new disc lands, the turned ones flip one after the other (left out with reduced motion: the kit stops all animation) */
+.disc.new{animation:land .18s ease-out}
+@keyframes land{from{transform:scale(.4);opacity:.2}}
+.disc.tod{animation:tod .34s ease-in-out both}
+.disc.tol{animation:tol .34s ease-in-out both}
+@keyframes tod{0%{transform:scaleX(1);background:var(--dl);border-color:var(--dl-edge)}49%{transform:scaleX(.06);background:var(--dl);border-color:var(--dl-edge)}51%{transform:scaleX(.06);background:var(--dd);border-color:var(--dd-edge)}100%{transform:scaleX(1)}}
+@keyframes tol{0%{transform:scaleX(1);background:var(--dd);border-color:var(--dd-edge)}49%{transform:scaleX(.06);background:var(--dd);border-color:var(--dd-edge)}51%{transform:scaleX(.06);background:var(--dl);border-color:var(--dl-edge)}100%{transform:scaleX(1)}}
+:root[data-theme="nerd"] .disc.tod,:root[data-theme="nerd"] .disc.tol{animation-timing-function:steps(3)}
+
+/* Legal moves, the last move, coordinates */
+.cell.mv::after{content:"";width:22%;height:22%;border-radius:50%;background:var(--mv)}
+:root[data-theme="nerd"] .cell.mv::after{border-radius:0;width:18%;height:18%}
+.cell.last::before{content:"";position:absolute;width:16%;height:16%;border-radius:50%;background:var(--mark);z-index:1}
+:root[data-theme="nerd"] .cell.last::before{border-radius:0}
+.cell .co{position:absolute;font-family:var(--font-mono);font-size:.55rem;line-height:1;color:var(--coord);pointer-events:none}
+.cell .co.c{bottom:2px;right:3px}.cell .co.r{top:2px;left:3px}
+
+/* Hints on the board: the area, the square, and the scores of the best moves */
+.cell.harea{box-shadow:inset 0 0 0 999px var(--area)}
+.cell.hbest{box-shadow:inset 0 0 0 4px var(--arr1);animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:inset 0 0 0 7px var(--arr1)}}
+.cell .lbl{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-mono);font-weight:700;font-size:clamp(.55rem,2.4vw,.8rem);color:#fff;text-shadow:0 0 3px #000;pointer-events:none;z-index:2}
+.cell .lbl.b1{color:#FFD08A}
+.cell.bad{box-shadow:inset 0 0 0 4px var(--bad)}
+
+/* Evaluation bar: dark from the bottom when you play dark */
+.evalbar{flex:none;width:14px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--dl);position:relative;display:flex;flex-direction:column-reverse}
+.evalbar i{display:block;background:var(--dd);height:50%;transition:height .4s}
+.evalbar.flip{flex-direction:column}
+.evalbar span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);font-family:var(--font-mono);font-size:.62rem;font-weight:700;color:#F68712;white-space:nowrap;text-shadow:0 0 2px #000}
+:root[data-theme="nerd"] .evalbar{border-radius:0}
+
+/* Player bars: a disc, the name, the number of discs */
+.bar .dot{flex:none;width:18px;height:18px;border-radius:50%;box-sizing:border-box}
+.bar .dot.d{background:var(--dd);border:2px solid var(--dd-edge)}
+.bar .dot.l{background:var(--dl);border:2px solid var(--dl-edge)}
+:root[data-theme="nerd"] .bar .dot{border-radius:1px}
+.bar .cap{font-size:.95rem;font-weight:700;color:var(--text)}
+.bar.turn .who{color:var(--accent-ink)}
+
+/* Coach under the board, and the analysis */
+#coach{border-color:var(--bad);border-width:2px;margin:8px 0 0}
+#hintNote{margin:8px 0 0}
+@media (min-width:900px){#hintNote{display:none!important}}
+#coach .row{margin-top:8px}
+.anout{margin-top:10px;font-size:.84rem}
+.anout .an{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}
+:root[data-theme="nerd"] .anout .an{border-radius:2px}
+.anout .an b{display:block}
+.anout .an a{display:block;color:inherit;margin-top:3px}
+.anout small{display:block;color:var(--text-2);margin-top:4px}
+.anout svg{display:block;width:100%;height:70px;margin-top:6px}
+.moves .m.q1{text-decoration:underline wavy var(--warn)}
+.moves .m.q2{text-decoration:underline wavy var(--bad)}
+.lv .pic{display:block;width:26px;height:26px;margin:2px auto 3px}
+#lvDesc,#sizeNote{min-height:2.4em}

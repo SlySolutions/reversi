@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="referrer" content="no-referrer">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="theme-color" content="#F68712">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,{{ICON_TAB}}">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,{{ICON_TOUCH}}">
+<meta name="apple-mobile-web-app-title" content="{{NAME}}">
+{{MANIFEST_LINK}}<!--
+  {{NAME}}: {{ABOUT}} Nothing is sent to anyone: the browser only fetches the app itself.
+  A Sly Solutions project · https://slysolutions.nl
+  Live page     {{URL}}
+{{SOURCE_LINE}}  License: CC BY-NC-SA 4.0 (name and logo excluded). Fonts: Manrope and Space Mono (SIL Open Font License 1.1).
+-->
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{NAME}}">
+<meta property="og:description" content="{{OG_DESCRIPTION}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{URL}}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{OG_ALT}}">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,{{FONT_MANROPE}}) format("woff2")}
+{{CSS}}
+</style>
+<script>
+/* Early, before first paint: theme from localStorage (shared with the other Sly apps on this site). Reads only. */
+(function () { try {
+  var th = JSON.parse(localStorage.getItem('bb_theme') || '"auto"');
+  if (th !== 'auto') document.documentElement.setAttribute('data-theme', th);
+} catch (e) {} })();
+</script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="{{NAME}}"><span class="name">{{BRAND_A}}<b>{{BRAND_B}}</b></span></a>
+    <div class="controls">
+      <div class="seg lang" role="group" aria-label="Taal / Language">
+        <button type="button" data-lang-set="nl" aria-pressed="true">NL</button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="seg theme" role="group" aria-label="Thema / Theme">
+        <button type="button" data-theme-set="auto" aria-pressed="true" data-i18n-title="thAuto">◐</button>
+        <button type="button" data-theme-set="light" aria-pressed="false" data-i18n-title="thLight">☀</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" data-i18n-title="thDark">☾</button>
+        <button type="button" data-theme-set="nerd" aria-pressed="false" title="Nerd">⌨</button>
+      </div>
+    </div>
+  </header>
+
+{{BODY}}
+
+  <footer>
+    <a class="sly" href="https://slysolutions.nl" rel="noopener" target="_blank" title="Sly Solutions">{{BRAND_SVG_SMALL}}<span><span data-i18n-html="footA"></span> · <u>slysolutions.nl</u> ↗</span></a>
+    <span data-i18n="footB"></span>
+{{SOURCE_LINK}}  </footer>
+</div>
+
+<style>
+@font-face{font-family:"Space Mono";font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{{FONT_MONO400}}) format("woff2")}
+@font-face{font-family:"Space Mono";font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,{{FONT_MONO700}}) format("woff2")}
+</style>
+
+<script>
+{{JS}}
+</script>
+{{SW_SCRIPT}}</body>
+</html>

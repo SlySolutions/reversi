@@ -1,0 +1,7 @@
+SlyReversi: Copyright (c) 2026 Sly Solutions (https://slysolutions.nl)
+Licensed under CC BY-NC-SA 4.0, see LICENSE. The name "SlyReversi" and the Sly Solutions logo are not covered by that license.
+
+Third-party components keep their own licenses:
+- Manrope and Space Mono fonts (SIL Open Font License 1.1), inlined in the build.
+
+Everything else is own work: the engine (move generator, evaluation, search and exact end), the second implementation used to check it, the hints, the coach, the analysis, the board and disc drawings, the sounds, the icon and the share image. Reversi is a classic game in the public domain. The page is built with the Sly kit (src/kit/, own work as well). There is no runtime data source: the page makes no requests.

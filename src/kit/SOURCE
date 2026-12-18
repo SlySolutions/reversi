@@ -1,0 +1,26 @@
+Sly kit 0.1.0, commit dce467c, copied 2026-12-18
+A copy of the shared kit for the Sly games. Do not change it here: change the kit and take a new copy
+(tools/take.py in the kit). The lines below are a checksum per file, used to notice a change made here.
+
+e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67  VERSION
+4657e2bb9b8a88460abb05ccde110a8fc53eaf2a3e30f357ddb3d66db5c52b62  brand.svg
+85556770b90850be3839d3366b9b199e12d88d5863aacd544040f90eafe58ac4  check.py
+28a9f97f4aeb75fd210b2ff5d43c993ea562d00be15671d4371d15a5ec5f9d6e  css/base.css
+734b1fc72db277589a29f1bbcf70be33874c043b53a823ed106b4f0f49864624  css/play.css
+8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e  fonts/manrope.woff2
+fb4a81a2d0a893e5c38c394a7e716a1cef0b24610a0af49c96f6d529bd66bf2b  fonts/spacemono400.woff2
+2d46bd159b53f55c41167a4f1540a074649464194fd1e416f5b4694a6c0f282c  fonts/spacemono700.woff2
+1ea5aeaebc1c8fcf5f429c3361f0dce97d6ceb24857fabe72e5e9981e78825f0  icon.py
+38a793de0d77115ecc9e0c60c0c8bb70afdfcbe934b2dfe2d04963992eb6834a  js/clock.js
+8dda779f7f8d38740f07d69036afcf333042e782bdf9d4f989f64f8487e19550  js/core.js
+0456d3b8272f26e8500f39172e91ff50fc538783091811737561ef2a2a4b5a03  js/hints.js
+af0c11807e9dba7ba7c47f5b56e43946b0d9a19a1480b7c479aa3553e8d98540  js/history.js
+3b160045661bc3a9de08bdbcbc25c349d3da21d2abc2ca1c3fc8158bb61cafa0  js/share.js
+99f364de578dd6cfcb042a2764a7ebbad7e7581c780b86fe684f6f86b0cd4581  js/sound.js
+e52ab25be6856003e0aa7d7764709aeb64a9ac5b1f61d22f622015ba8c629514  js/update.js
+5fba4079b9e4f2c74794dd1642aeec6d1b5444534bfed109a95c277d5263ab7e  js/worker.js
+d051f17a976a4761de470bd21c0ccfa737eb1eae32e256f251821260e6315d9c  og.py
+8c414f1e1a37fc29d15eca69bf6259b94d7ecbab0ce3297ce72c101ee7e206d4  shell.html
+1ccdcf0878f1591473a6ed4ad7642e52b0b28f7c4bfaadc5aba49e7ead45fd9c  site/htaccess
+eaf87b63eb91b123a033f08e79c951273d606a72309367fc900e8df20423f3b9  site/sw.js
+7ec87feb84d3ecfe5c88ef06d9c529f672258f53385c4d9e7eb72b501c0fb0c5  slykit.py

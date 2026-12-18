@@ -1,0 +1,63 @@
+/* ---- Sly kit, play: the parts around a board for a game with players, a clock, levels, hints and a move list ----
+   Optional: a puzzle for one player can leave this file out, or use only what it needs. The board itself and the
+   pieces are the game's own work. */
+
+/* Player bar above and below the board: colour dot, name, extra (captures, score) and the clock */
+.bar{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0}
+.bar .who{font-weight:800;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bar .who small{font-weight:600;color:var(--text-2)}
+.bar .cap{display:flex;align-items:center;margin-right:auto;min-width:0;font-family:var(--font-mono);font-size:.8rem;color:var(--text-2);gap:3px;white-space:nowrap}
+.clk{font-family:var(--font-mono);font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);min-width:4.6em;text-align:center;flex:none}
+.clk.act{background:var(--text);color:var(--bg);border-color:var(--text)}
+.clk.low{background:var(--bad);color:#fff;border-color:var(--bad)}
+:root[data-theme="nerd"] .clk{border-radius:2px}
+
+/* Veil over the board (paused) */
+.veil{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:rgba(0,0,0,.35);color:#fff;font-weight:800;font-size:1.1rem;text-align:center;padding:10px}
+
+/* Action buttons under the board: four in a row, a sign above a word */
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.acts .btn{padding:7px 4px;min-height:44px;font-size:.8rem;border-radius:12px}
+.acts .btn i{font-style:normal}
+.acts .btn span{display:block;font-family:var(--font-mono);font-size:1rem;line-height:1.1}
+:root[data-theme="nerd"] .acts .btn{border-radius:2px}
+
+/* Level buttons: a picture above a short name. --lv is the number of levels in a row */
+.levels{display:grid;grid-template-columns:repeat(var(--lv,6),1fr);gap:5px;margin-top:10px}
+.lv{appearance:none;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:5px 2px 4px;cursor:pointer;text-align:center;min-width:0;touch-action:manipulation}
+.lv span{display:block;font-size:.62rem;font-weight:700;color:var(--text-2);overflow:hidden;text-overflow:ellipsis}
+.lv[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.lv[aria-pressed="true"] span{color:var(--text)}
+:root[data-theme="nerd"] .lv{border-radius:2px}
+
+/* Hints: a slider with a word under every step, and the lines of the answer */
+.ticks{display:grid;grid-template-columns:repeat(var(--ticks,4),1fr);font-size:.68rem;font-weight:700;color:var(--text-2);text-align:center;line-height:1.2}
+.ticks span:first-child{text-align:left}.ticks span:last-child{text-align:right}
+.ticks span.on{color:var(--accent-ink)}
+.hintout{margin-top:10px;font-size:.88rem;min-height:1.5em}
+.hintout .ln{display:flex;gap:8px;align-items:baseline;padding:3px 0}
+.hintout .ln i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--arr1)}
+.hintout .ln:nth-child(2) i{background:var(--alt2)}.hintout .ln:nth-child(3) i{background:var(--alt3)}
+.hintout .ln b{font-family:var(--font-mono)}
+.hintout .ln small{margin-left:auto;color:var(--text-2);font-family:var(--font-mono)}
+
+/* Move list in two columns with a move number, and the three-box statistics */
+.moves{display:grid;grid-template-columns:2.6em 1fr 1fr;gap:1px 4px;max-height:210px;overflow:auto;font-family:var(--font-mono);font-size:.84rem;align-content:start}
+.moves .n{color:var(--text-2);text-align:right;padding:2px 4px 2px 0}
+.moves .m{padding:2px 6px;border-radius:6px;cursor:pointer}
+.moves .m.cur{background:var(--text);color:var(--bg);font-weight:700}
+.moves .m.fut{color:var(--text-2);opacity:.6}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat div{border:1px solid var(--line);border-radius:10px;padding:6px 4px}
+.stat b{display:block;font-size:1.3rem;font-family:var(--font-mono)}
+.stat span{font-size:.72rem;color:var(--text-2)}
+:root[data-theme="nerd"] .stat div{border-radius:2px}
+
+/* Explanation under the status line, and a slider with its value (nerd settings) */
+.explain{margin:0 0 8px;padding:10px 14px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);font-size:.86rem;line-height:1.45}
+:root[data-theme="nerd"] .explain{border-radius:2px}
+.explain p{margin:0}
+.knob{display:grid;grid-template-columns:1fr 4.2em;gap:0 8px;align-items:center;margin-top:8px;font-size:.8rem}
+.knob label{grid-column:1 / -1;font-weight:700}
+.knob input{margin:0}
+.knob output{font-family:var(--font-mono);font-weight:700;text-align:right}

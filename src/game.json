@@ -1,0 +1,25 @@
+{
+  "name": "SlyReversi",
+  "brand": ["Sly", "Reversi"],
+  "slug": "reversi",
+  "site": "https://slysolutions.nl",
+  "repo": "",
+  "storage": "slyreversi_v1",
+  "cache": "slyreversi-v1",
+  "offline": true,
+
+  "title": "SlyReversi: reversi tegen de computer, zonder dat er iets je browser verlaat",
+  "description": "Reversi tegen de computer met eigen engine, zes niveaus, hints die uitleggen waarom, een coach bij blunders en analyse na afloop. Play reversi against the computer. Alles draait in je browser: geen account, geen cookies, geen tracking.",
+  "about": "play reversi against the computer, with hints that explain why, a blunder coach and an analysis after the game.",
+  "og_description": "Play reversi against the computer: six levels, hints that explain why, a blunder coach and an analysis after the game. No account, no cookies, nothing leaves your browser.",
+  "og_alt": "SlyReversi: a reversi board in the middle of a game, a dark disc turning over discs, play reversi against the computer without an account or tracking",
+  "manifest_description": "Play reversi against the computer. Everything runs in your browser.",
+
+  "kit": {
+    "css": ["base", "play"],
+    "js": ["core", "share", "update", "sound", "worker", "clock", "hints", "history"]
+  },
+  "css": ["game.css"],
+  "body": "body.html",
+  "js": ["engine.js", "app.js"]
+}
