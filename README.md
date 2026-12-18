@@ -3,7 +3,7 @@
 **Reversi against the computer, with hints that explain why, a blunder coach and an analysis after the game. In the browser.**
 A single HTML file: no account, no cookies, no analytics, and nothing is sent to anyone. Can be installed as an app and works offline. Dutch and English.
 
-Not live yet. Planned address: **https://slysolutions.nl/reversi/** (repository `SlySolutions/reversi`, only when Sly Solutions decides so).
+Play it at **https://slysolutions.nl/reversi/**
 
 *Nederlands: zie [README.nl.md](README.nl.md). Design decisions (Dutch): [docs/BESLISSINGEN.md](docs/BESLISSINGEN.md).*
 

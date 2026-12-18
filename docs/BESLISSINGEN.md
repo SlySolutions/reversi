@@ -28,6 +28,7 @@
 | Opslagsleutel `slyreversi_v1`; thema gedeeld via `bb_theme` | Gelijk aan de andere Sly-apps | Eén gedeelde sleutel |
 | Extra's alleen in nerd: de delen van de evaluatie, het engine-log, perft, 8-bit geluid, blokjes | De gewone thema's blijven rustig | Losse instellingen in elk thema |
 | Geen versienummer op de pagina; de versie staat in git | Gelijk aan de andere spellen | Versienummer op de pagina |
+| Live op `public_html/reversi/` en op GitHub `SlySolutions/reversi` met een eigen deploy-sleutel, beide op 18 december 2026 op zijn woord ("Ja, allebei") | Gelijk aan SlyChess, SlyCheckers en SlyFlow: het gebouwde bestand in de repository is de download, geen Releases | Alleen lokaal houden zoals Sly Lab en Sly Shift |
 | Licentie CC BY-NC-SA 4.0, naam en logo uitgezonderd | Gelijk aan de andere Sly-apps | MIT |
 
 ## Wensen voor de bouwdoos
